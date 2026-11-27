@@ -2,6 +2,8 @@ import requests
 
 from icons import ICONS
 
+SKIP_LANGUAGES = ["Jupyter Notebook"]
+
 def fetch_github_languages(username, token):
     query = """
     query($login: String!) {
@@ -43,6 +45,9 @@ def fetch_github_languages(username, token):
             lang_name = edge["node"]["name"]
             size = edge["size"]
             gh_color = edge["node"]["color"] or "#6e7681"
+
+            if lang_name in SKIP_LANGUAGES:
+                continue
 
             if lang_name not in ICONS:
                 if "Others" not in lang_totals:
